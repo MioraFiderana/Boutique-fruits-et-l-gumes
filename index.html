@@ -19,18 +19,18 @@
 <div class="foot">VENTE EN LIGNE • Merci de soutenir les produits frais 🌱</div></main>
 <script>
 const seed=[
-{id:1,cat:'fresh',name:'Pommes de terre',pack:'Filet 1 kg',price:0,emoji:'🥔'},
-{id:2,cat:'fresh',name:'Carottes',pack:'Filet 500 g',price:0,emoji:'🥕'},
-{id:3,cat:'fresh',name:'Carottes',pack:'Filet 1 kg',price:0,emoji:'🥕'},
-{id:4,cat:'fresh',name:'Oignons',pack:'Filet 1 kg',price:0,emoji:'🧅'},
-{id:5,cat:'fresh',name:'Tomates',pack:'Filet 1 kg',price:0,emoji:'🍅'},
-{id:6,cat:'fresh',name:'Patates douces',pack:'Filet 1 kg',price:0,emoji:'🍠'},
-{id:7,cat:'ready',name:'Carottes en rondelles',pack:'Sachet 500 g',price:0,emoji:'🥕'},
-{id:8,cat:'ready',name:'Pommes de terre épluchées',pack:'Sachet 500 g',price:0,emoji:'🥔'},
-{id:9,cat:'ready',name:'Manioc épluché et découpé',pack:'Sachet 1 kg',price:0,emoji:'🌿'},
-{id:10,cat:'ready',name:'Haricots verts préparés',pack:'Sachet 250 g',price:0,emoji:'🫛'},
-{id:11,cat:'ready',name:'Mélange de légumes pour soupe',pack:'Sachet 500 g',price:0,emoji:'🥣'},
-{id:12,cat:'ready',name:'Brèdes lavées et triées',pack:'Sachet 250 g',price:0,emoji:'🥬'}
+{id:1,cat:'fresh',name:'Pommes de terre',pack:'Filet 1 kg',price:4000,emoji:'🥔'},
+{id:2,cat:'fresh',name:'Carottes',pack:'Filet 500 g',price:4000,emoji:'🥕'},
+{id:3,cat:'fresh',name:'Carottes',pack:'Filet 1 kg',price:7000,emoji:'🥕'},
+{id:4,cat:'fresh',name:'Oignons',pack:'Filet 1 kg',price:4000,emoji:'🧅'},
+{id:5,cat:'fresh',name:'Tomates',pack:'Filet 1 kg',price:5000,emoji:'🍅'},
+{id:6,cat:'fresh',name:'Patates douces',pack:'Filet 1 kg',price:4000,emoji:'🍠'},
+{id:7,cat:'ready',name:'Carottes en rondelles',pack:'Sachet 500 g',price:3500,emoji:'🥕'},
+{id:8,cat:'ready',name:'Pommes de terre épluchées',pack:'Sachet 500 g',price:2000,emoji:'🥔'},
+{id:9,cat:'ready',name:'Manioc épluché et découpé',pack:'Sachet 1 kg',price:4000,emoji:'🌿'},
+{id:10,cat:'ready',name:'Haricots verts préparés',pack:'Sachet 250 g',price:2000,emoji:'🫛'},
+{id:11,cat:'ready',name:'Mélange de légumes pour soupe',pack:'Sachet 500 g',price:4000,emoji:'🥣'},
+{id:12,cat:'ready',name:'Brèdes lavées et triées',pack:'Sachet 250 g',price:2000,emoji:'🥬'}
 ];
 let products=JSON.parse(localStorage.getItem('vel_products')||'null')||seed;let cart={};let filter='fresh';const fmt=n=>new Intl.NumberFormat('fr-FR').format(n)+' Ar';
 function render(){let list=products.filter(p=>filter==='all'||p.cat===filter);document.getElementById('products').innerHTML=list.map(p=>`<article class="card"><div class="photo">${p.image?`<img src="${p.image}" alt="${p.name}">`:p.emoji}</div><div class="info"><h3>${p.name}</h3><div class="desc">${p.pack}</div><div class="price">${p.price>0?fmt(p.price):'Prix à confirmer'} <span class="unit">/ ${p.pack.toLowerCase()}</span></div><div class="qty"><button onclick="change(${p.id},-1)">−</button><span>${cart[p.id]||0}</span><button onclick="change(${p.id},1)">+</button></div></div></article>`).join('');renderCart();}
